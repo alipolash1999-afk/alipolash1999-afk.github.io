@@ -1296,6 +1296,29 @@ a:hover{color:var(--accent);}
           <a class="btn btn-secondary" href="Project%20Video.mp4" target="_blank" rel="noopener">Project Video</a>
         </div>
       </article>
+      <article class="project-card">
+        <div class="project-topline"><span class="project-kicker">Project 03 · Fall 2026 · MAT 6908 Independent Study</span></div>
+        <h3>A Spatially-Decorrelated Deep Survival Framework: Inverse Probability of Censoring Weighted Neural Network Generalized Least Squares (IPCW-NNGLS)</h3>
+        <p class="project-description">Reliability modeling of multi-GPU server clusters faces both spatial autocorrelation across co-located cabinets and right-censored failure times from administrative cutoffs and Double-Bit Errors (DBE). This study formulates and benchmarks IPCW-NNGLS, unifying Nearest Neighbor Gaussian Process (NNGP) Cholesky residual whitening with Kaplan–Meier, raw Cause-Specific Cox, and Stabilized Cause-Specific Cox IPCW weights across 100 independent training replications on an On-The-Board (OTB) GPU failure dataset (N = 10,000; 200 cabinets; 12 hardware covariates).</p>
+        <div class="project-method" aria-label="Project methods and themes"><span class="chip">Spatial survival analysis</span><span class="chip">NNGP Cholesky whitening</span><span class="chip">Stabilized Cox-IPCW</span><span class="chip">Deep neural networks (PyTorch)</span><span class="chip">Spatial BLUP kriging</span><span class="chip">Python &amp; R (BRISC)</span></div>
+        <div class="project-results" aria-label="Key project results"><div class="project-result"><strong>5.9–10.9%</strong><span>lower pooled MSE vs. non-spatial WERNN (moderate &amp; heavy censoring)</span></div><div class="project-result"><strong>3.4×</strong><span>smaller baseline bootstrap SD via Stabilized Cox-IPCW vs. raw Cox</span></div><div class="project-result"><strong>0.8262 / 0.9146</strong><span>C-Index &amp; AUC(7 yr) with exact 200-cabinet BLUP (−14.4% MSE)</span></div></div>
+        <ul class="project-findings"><li>Across R = 100 independent replications under four censoring regimes (39.2%, 50.8%, 65.0%, and 78.3%) with validation early stopping, all spatial NN-GLS architectures outperformed the non-spatial deep survival baseline (WERNN) under moderate and heavy censoring with non-overlapping 95% bootstrap confidence intervals, cutting censored-tail error (t ≥ 8.0 yrs) by 10–13%.</li><li>Replacing unstabilized raw Cox-IPCW weights with Stabilized Cause-Specific Cox weights reduced pooled MSE by 1.9–8.4% across all regimes while shrinking Baseline bootstrap standard deviation by 3.4× (0.00054 → 0.00016).</li><li>Retaining true discrete cabinet coordinates avoided jitter-induced spatial distortion, and adding exact 200-cabinet spatial BLUP kriging at prediction time reduced moderate-censoring MSE from 0.0926 to 0.0793 (−14.4%) in under 3.5 seconds.</li></ul>
+        <p class="project-note">Evaluated on simulated multi-GPU cluster failure data (N = 10,000; held-out test cohort N = 912) under the supervision of Dr. Jie Min, Department of Mathematics &amp; Statistics, University of South Florida.</p>
+        <div class="project-links">
+          <details class="project-files">
+            <summary class="btn btn-primary">Data &amp; Scripts</summary>
+            <ul class="project-file-list">
+              <li><a href="ipcw_nngls/gpu_failure_data.csv" download>gpu_failure_data.csv <span>Simulated OTB GPU failure dataset (N = 10,000; 200 cabinets)</span></a></li>
+              <li><a href="ipcw_nngls/ipcw_weights.py" download>ipcw_weights.py <span>Kaplan–Meier, raw Cox, and Stabilized Cox IPCW estimators</span></a></li>
+              <li><a href="ipcw_nngls/models.py" download>models.py <span>NN-GLS, IPCW-NNGLS, and WERNN PyTorch architectures</span></a></li>
+              <li><a href="ipcw_nngls/metrics.py" download>metrics.py <span>Pooled MSE, Uno/Cox concordance, and IPCW time-dependent AUC</span></a></li>
+              <li><a href="ipcw_nngls/04_benchmark_all_methods.py" download>04_benchmark_all_methods.py <span>100-replication benchmark across four censoring regimes</span></a></li>
+              <li><a href="ipcw_nngls/06_phase2_diagnostics.py" download>06_phase2_diagnostics.py <span>Hyperparameter, exact 200-cabinet BLUP, and unique-location diagnostics</span></a></li>
+            </ul>
+          </details>
+          <a class="btn btn-secondary" href="IPCW_NNGLS_Project_Report.pdf" target="_blank" rel="noopener">Project Report</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
