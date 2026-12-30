@@ -1298,6 +1298,228 @@ html{scroll-padding-top:76px;}
     padding-top:calc(64px + var(--sp-6));
   }
 }
+
+/* ============================================================
+   LIQUID GLASS THEME — translucent refractive glass surfaces
+   ============================================================ */
+:root{
+  --glass-bg: rgba(255, 255, 255, .58);
+  --glass-bg-strong: rgba(255, 255, 255, .74);
+  --glass-bg-hover: rgba(255, 255, 255, .80);
+  --glass-border: rgba(255, 255, 255, .78);
+  --glass-border-outer: rgba(15, 23, 42, .08);
+  --glass-shadow: 0 10px 34px rgba(15, 23, 42, .08), 0 1px 3px rgba(15, 23, 42, .05), inset 0 1px 0 rgba(255, 255, 255, .92), inset 0 -1px 0 rgba(15, 23, 42, .04);
+  --glass-shadow-hover: 0 18px 46px rgba(15, 23, 42, .12), 0 2px 6px rgba(15, 23, 42, .06), inset 0 1px 0 rgba(255, 255, 255, .98);
+  --glass-blur: blur(22px) saturate(185%);
+}
+
+body{
+  background-color:#eef3f9 !important;
+  background-image:
+    radial-gradient(52% 46% at 12% 14%, rgba(56, 189, 248, .22) 0%, rgba(56, 189, 248, 0) 70%),
+    radial-gradient(48% 44% at 88% 18%, rgba(129, 140, 248, .20) 0%, rgba(129, 140, 248, 0) 72%),
+    radial-gradient(50% 48% at 78% 66%, rgba(45, 212, 191, .18) 0%, rgba(45, 212, 191, 0) 70%),
+    radial-gradient(55% 45% at 18% 82%, rgba(251, 191, 36, .14) 0%, rgba(251, 191, 36, 0) 72%),
+    linear-gradient(180deg, #f4f8fc 0%, #ebf1f8 50%, #f3f6fb 100%) !important;
+  background-attachment:fixed !important;
+}
+
+.section:not(.hero){
+  background:transparent !important;
+  border-color:rgba(15, 23, 42, .07) !important;
+}
+
+/* Liquid Glass Topbar (desktop & mobile) */
+@media (min-width:960px){
+  .axis-nav{
+    background:rgba(255, 255, 255, .64) !important;
+    backdrop-filter:blur(26px) saturate(200%) !important;
+    -webkit-backdrop-filter:blur(26px) saturate(200%) !important;
+    border-bottom:1px solid rgba(255, 255, 255, .82) !important;
+    box-shadow:0 8px 30px rgba(15, 23, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .95) !important;
+  }
+  .axis-nav .brand-text b{color:#0f172a !important;}
+  .axis-nav .brand-text small{color:#475569 !important;}
+  .axis-nav a{color:#334155 !important;font-weight:500;}
+  .axis-nav a:hover,
+  .axis-nav a.active{color:#0067b8 !important;font-weight:600;}
+  .axis-nav .tick{background:rgba(15,23,42,.18) !important;border-color:transparent !important;}
+  .axis-nav a.active .tick{background:#0067b8 !important;box-shadow:0 0 0 4px rgba(0, 103, 184, .18) !important;}
+  .axis-nav a::after{background:linear-gradient(90deg, #0067b8, #38bdf8);}
+}
+.mobile-nav{
+  background:rgba(255, 255, 255, .68) !important;
+  backdrop-filter:blur(22px) saturate(190%) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(190%) !important;
+  border-bottom:1px solid rgba(255, 255, 255, .8) !important;
+  box-shadow:0 4px 20px rgba(15, 23, 42, .07) !important;
+}
+.mobile-nav a{
+  color:#1e293b !important;
+  background:rgba(255, 255, 255, .65) !important;
+  border:1px solid rgba(255, 255, 255, .85) !important;
+  box-shadow:0 2px 8px rgba(15, 23, 42, .05), inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+}
+.mobile-nav a.active{
+  color:#fff !important;
+  background:linear-gradient(135deg, #0067b8, #0ea5e9) !important;
+  border-color:rgba(255, 255, 255, .45) !important;
+}
+
+/* Liquid Glass Hero Card */
+.hero-grid{
+  background:rgba(255, 255, 255, .64) !important;
+  backdrop-filter:blur(26px) saturate(195%) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(195%) !important;
+  border:1px solid rgba(255, 255, 255, .78) !important;
+  border-radius:22px !important;
+  box-shadow:0 22px 60px rgba(15, 23, 42, .22), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(15, 23, 42, .06) !important;
+}
+.hero-photo-carousel{
+  border:3px solid rgba(255, 255, 255, .9) !important;
+  box-shadow:0 0 0 3px rgba(0, 103, 184, .22), 0 12px 28px rgba(15, 23, 42, .22) !important;
+}
+
+/* Liquid Glass Cards & Surfaces */
+.kpi,
+.tl-card,
+.pub-item,
+.project-card,
+.honor-card,
+.p-card,
+.skill-group,
+.fact-card,
+.contact-link{
+  background:var(--glass-bg) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border:1px solid var(--glass-border) !important;
+  border-radius:18px !important;
+  box-shadow:var(--glass-shadow) !important;
+}
+.kpi{
+  border-top:3px solid var(--kpi-color, var(--accent)) !important;
+}
+.kpi:hover,
+.tl-card:hover,
+.pub-item:hover,
+.project-card:hover,
+.honor-card:hover,
+.p-card:hover,
+.skill-group:hover,
+.fact-card:hover,
+.contact-link:hover{
+  background:var(--glass-bg-hover) !important;
+  border-color:rgba(255, 255, 255, .96) !important;
+  box-shadow:var(--glass-shadow-hover) !important;
+}
+.kpi:hover{
+  border-top-color:var(--kpi-color, var(--accent)) !important;
+}
+
+/* Liquid Glass Nested Pills, Results & Badges */
+.chip,
+.tool-badge,
+.project-result{
+  background:rgba(255, 255, 255, .52) !important;
+  backdrop-filter:blur(14px) saturate(170%) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(170%) !important;
+  border:1px solid rgba(255, 255, 255, .78) !important;
+  border-radius:12px !important;
+  box-shadow:0 3px 12px rgba(15, 23, 42, .05), inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+}
+.chip{border-radius:999px !important;}
+.chip:hover,
+.tool-badge:hover,
+.project-result:hover{
+  background:rgba(255, 255, 255, .82) !important;
+  border-color:rgba(0, 103, 184, .32) !important;
+}
+
+.project-thumb{
+  background:rgba(255, 255, 255, .86) !important;
+  border:1px solid rgba(255, 255, 255, .9) !important;
+  border-radius:14px !important;
+  box-shadow:inset 0 1px 0 rgba(255, 255, 255, .95), 0 4px 14px rgba(15, 23, 42, .05);
+}
+
+/* Liquid Glass Buttons */
+.btn-primary{
+  background:linear-gradient(135deg, #0072cc 0%, #0ea5e9 100%) !important;
+  color:#fff !important;
+  border:1px solid rgba(255, 255, 255, .38) !important;
+  border-radius:999px !important;
+  box-shadow:0 8px 22px rgba(0, 103, 184, .28), inset 0 1px 0 rgba(255, 255, 255, .48) !important;
+}
+.btn-primary:hover{
+  box-shadow:0 12px 28px rgba(0, 103, 184, .36), inset 0 1px 0 rgba(255, 255, 255, .62) !important;
+}
+.btn-ghost,
+.btn-secondary{
+  background:rgba(255, 255, 255, .58) !important;
+  backdrop-filter:blur(14px) saturate(180%) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(180%) !important;
+  color:#0f172a !important;
+  border:1px solid rgba(255, 255, 255, .82) !important;
+  border-radius:999px !important;
+  box-shadow:0 4px 14px rgba(15, 23, 42, .06), inset 0 1px 0 rgba(255, 255, 255, .92) !important;
+}
+.btn-ghost:hover,
+.btn-secondary:hover{
+  background:rgba(255, 255, 255, .85) !important;
+  color:#0067b8 !important;
+}
+
+/* Liquid Glass Modal */
+.project-modal{
+  background:rgba(255, 255, 255, .78) !important;
+  backdrop-filter:blur(30px) saturate(200%) !important;
+  -webkit-backdrop-filter:blur(30px) saturate(200%) !important;
+  border:1px solid rgba(255, 255, 255, .88) !important;
+  border-radius:24px !important;
+  box-shadow:0 28px 80px rgba(15, 23, 42, .26), inset 0 1px 0 rgba(255, 255, 255, .96) !important;
+}
+.project-modal::backdrop{
+  background:rgba(15, 23, 42, .42) !important;
+  backdrop-filter:blur(10px) saturate(140%) !important;
+  -webkit-backdrop-filter:blur(10px) saturate(140%) !important;
+}
+.project-modal-bar{
+  background:rgba(255, 255, 255, .55) !important;
+  backdrop-filter:blur(18px) !important;
+  -webkit-backdrop-filter:blur(18px) !important;
+  border-bottom:1px solid rgba(15, 23, 42, .08) !important;
+}
+.project-modal-close{
+  background:rgba(255, 255, 255, .72) !important;
+  border:1px solid rgba(255, 255, 255, .9) !important;
+  box-shadow:0 2px 10px rgba(15, 23, 42, .08);
+}
+.project-modal .project-file-list{
+  background:rgba(255, 255, 255, .62) !important;
+  border:1px solid rgba(255, 255, 255, .85) !important;
+  border-radius:14px !important;
+}
+
+/* Liquid Glass Footer & CDF Progress */
+footer{
+  background:rgba(255, 255, 255, .48) !important;
+  backdrop-filter:blur(18px) saturate(170%) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(170%) !important;
+  border-top:1px solid rgba(255, 255, 255, .8) !important;
+}
+#cdf-track{
+  background:rgba(255, 255, 255, .45) !important;
+}
+#cdf-fill{
+  background:linear-gradient(90deg, #0067b8, #38bdf8, #818cf8) !important;
+}
+#cdf-label{
+  background:rgba(255, 255, 255, .72) !important;
+  backdrop-filter:blur(12px) !important;
+  -webkit-backdrop-filter:blur(12px) !important;
+  border:1px solid rgba(255, 255, 255, .85);
+}
 </style>
 
 <a class="skip-link" href="#main-content">Skip to content</a>
