@@ -868,6 +868,159 @@ a:hover{color:var(--accent);}
 .project-file-list a{display:grid;gap:.18rem;padding:.7rem .8rem;color:var(--ink);text-decoration:none;border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:.82rem;}
 .project-file-list a:hover{background:var(--surface-2);color:var(--data);}
 .project-file-list span{font-family:var(--font-body);font-size:.76rem;color:var(--muted);}
+
+/* ---- Lively motion & micro-interactions ---- */
+@keyframes heroCardIn{
+  from{opacity:0;transform:translateY(26px) scale(.985);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+@keyframes heroItemIn{
+  from{opacity:0;transform:translateY(14px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes portraitFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-5px);}
+}
+@keyframes dropIn{
+  from{opacity:0;transform:translateY(-8px) scale(.98);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.hero-grid{
+  animation:heroCardIn 780ms cubic-bezier(.22,1,.36,1) both;
+}
+.hero-photo-wrap{
+  animation:heroItemIn 680ms cubic-bezier(.22,1,.36,1) 120ms both,
+            portraitFloat 5.5s ease-in-out 1s infinite;
+}
+.hero h1{animation:heroItemIn 640ms cubic-bezier(.22,1,.36,1) 180ms both;}
+.hero .role{animation:heroItemIn 640ms cubic-bezier(.22,1,.36,1) 280ms both;}
+.hero .desc{animation:heroItemIn 640ms cubic-bezier(.22,1,.36,1) 360ms both;}
+.hero .hero-cta{animation:heroItemIn 640ms cubic-bezier(.22,1,.36,1) 440ms both;}
+
+/* Enhanced staggered scroll reveals */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity 700ms cubic-bezier(.22,1,.36,1) var(--stagger,0ms),
+             transform 700ms cubic-bezier(.22,1,.36,1) var(--stagger,0ms);
+  will-change:opacity,transform;
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.tl-item.reveal{
+  transform:translateX(-18px);
+}
+.tl-item.reveal.is-visible{
+  transform:translateX(0);
+}
+
+/* Language bars smooth fill on reveal */
+.lang-bar-fill{
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform 900ms cubic-bezier(.22,1,.36,1) 180ms;
+}
+.honor-card.is-visible .lang-bar-fill{
+  transform:scaleX(1);
+}
+
+/* Tactile hover & focus transitions */
+.project-card{
+  transition:transform 320ms cubic-bezier(.22,1,.36,1),
+             box-shadow 320ms cubic-bezier(.22,1,.36,1),
+             border-color 280ms ease;
+}
+.project-card:hover{
+  transform:translateY(-4px);
+  border-color:color-mix(in srgb,var(--data) 35%,var(--line));
+  box-shadow:0 14px 36px rgba(15,23,42,.10);
+}
+.project-result{
+  transition:transform 260ms cubic-bezier(.22,1,.36,1), border-color 240ms ease;
+}
+.project-result:hover{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--data) 40%,var(--line));
+}
+.project-files[open] .project-file-list{
+  animation:dropIn 240ms cubic-bezier(.22,1,.36,1) both;
+}
+
+.kpi{
+  transition:transform 280ms cubic-bezier(.22,1,.36,1),
+             box-shadow 280ms ease,
+             border-color 240ms ease;
+}
+.kpi:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 26px rgba(15,23,42,.09);
+}
+.kpi .num{
+  display:inline-block;
+  transition:transform 280ms cubic-bezier(.34,1.56,.64,1);
+}
+.kpi:hover .num{
+  transform:scale(1.08);
+}
+
+.pub-item{
+  transition:transform 260ms cubic-bezier(.22,1,.36,1),
+             border-color 240ms ease,
+             box-shadow 260ms ease;
+}
+.pub-item:hover{
+  transform:translateX(5px);
+}
+
+.chip{
+  transition:transform 220ms cubic-bezier(.34,1.56,.64,1),
+             border-color 220ms ease,
+             background 220ms ease;
+}
+.chip:hover{
+  transform:translateY(-2px);
+}
+
+.btn{
+  transition:transform 220ms cubic-bezier(.22,1,.36,1),
+             box-shadow 240ms ease,
+             background 220ms ease,
+             color 220ms ease,
+             border-color 220ms ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0) scale(.98);}
+
+.contact-link svg{
+  transition:transform 260ms cubic-bezier(.34,1.56,.64,1), color 220ms ease;
+}
+.contact-link:hover svg{
+  transform:scale(1.14) rotate(-4deg);
+}
+
+.honor-card:hover, .p-card:hover, .skill-group:hover, .fact-card:hover{
+  transform:translateY(-4px);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-grid, .hero-photo-wrap, .hero h1, .hero .role, .hero .desc, .hero .hero-cta,
+  .project-files[open] .project-file-list{
+    animation:none !important;
+  }
+  .reveal, .tl-item.reveal{
+    opacity:1 !important;
+    transform:none !important;
+    transition:none !important;
+  }
+  .lang-bar-fill{
+    transform:scaleX(1) !important;
+    transition:none !important;
+  }
+}
 </style>
 
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1564,28 +1717,63 @@ a:hover{color:var(--accent);}
     });
   });
 
-  // ---- gentle fade-up reveal for section headers and cards ----
+  // ---- staggered fade-up reveal + KPI count-up ----
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealTargets = Array.prototype.slice.call(document.querySelectorAll(
-    '.section-head, .tl-item, .kpi, .pub-item, .skill-group, .honor-card, .p-card, .fact-card, .network-fig'
+    '.section-head, .tl-item, .kpi, .pub-item, .project-card, .skill-group, .honor-card, .p-card, .fact-card, .contact-link'
   ));
-  if ('IntersectionObserver' in window){
-    revealTargets.forEach(function(el){ el.classList.add('reveal'); });
+
+  function animateCounter(el){
+    var raw = (el.textContent || '').trim();
+    var target = parseInt(raw, 10);
+    if (isNaN(target) || target <= 0 || reducedMotion) return;
+    var start = performance.now();
+    var duration = 680;
+    function step(now){
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = raw;
+    }
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+
+  if ('IntersectionObserver' in window && !reducedMotion){
+    // Assign subtle stagger delays among siblings inside grids/lists
+    var parentCounts = new Map();
+    revealTargets.forEach(function(el){
+      var p = el.parentElement;
+      var idx = parentCounts.get(p) || 0;
+      parentCounts.set(p, idx + 1);
+      if (idx > 0 && !el.classList.contains('section-head')){
+        el.style.setProperty('--stagger', Math.min(idx * 75, 340) + 'ms');
+      }
+      el.classList.add('reveal');
+    });
+
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if (entry.isIntersecting){
           entry.target.classList.add('is-visible');
+          if (entry.target.classList.contains('kpi')){
+            var numEl = entry.target.querySelector('.num');
+            if (numEl) animateCounter(numEl);
+          }
           io.unobserve(entry.target);
         }
       });
-    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    }, {threshold:0.10, rootMargin:'0px 0px -36px 0px'});
     revealTargets.forEach(function(el){ io.observe(el); });
+  } else {
+    revealTargets.forEach(function(el){ el.classList.add('is-visible'); });
   }
 
   // ---- hero photo carousel: crossfade every 3s, paused for reduced motion ----
   var carousel = document.querySelector('.hero-photo-carousel');
   if (carousel){
     var photos = Array.prototype.slice.call(carousel.querySelectorAll('img'));
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (photos.length > 1 && !reducedMotion){
       var current = 0;
       setInterval(function(){
