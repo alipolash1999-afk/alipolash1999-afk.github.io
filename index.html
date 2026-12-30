@@ -28,6 +28,107 @@
 .hero-photo{
   object-position:50% 20% !important;
 }
+
+/* ---- Education single-line lead & 4-column Publications showcase ---- */
+#journey .lead{
+  max-width:none;
+}
+@media (min-width:1080px){
+  #journey .lead{white-space:nowrap;}
+}
+
+.pub-cards-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:var(--sp-5);
+  margin-top:var(--sp-7);
+}
+@media (min-width:640px){
+  .pub-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (min-width:1060px){
+  .pub-cards-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+.pub-cat-card{
+  display:flex;
+  flex-direction:column;
+  cursor:pointer;
+  padding:var(--sp-5);
+  height:100%;
+  background:var(--glass-bg) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border:1px solid var(--glass-border) !important;
+  border-top:3px solid var(--cat-color, var(--accent)) !important;
+  border-radius:18px !important;
+  box-shadow:var(--glass-shadow) !important;
+  transition:transform 300ms cubic-bezier(.22,1,.36,1),
+             box-shadow 300ms ease,
+             background 240ms ease,
+             border-color 240ms ease;
+}
+.pub-cat-card:hover{
+  transform:translateY(-5px);
+  background:var(--glass-bg-hover) !important;
+  border-color:rgba(255,255,255,.96) !important;
+  border-top-color:var(--cat-color, var(--accent)) !important;
+  box-shadow:var(--glass-shadow-hover) !important;
+}
+.pub-cat-visual{
+  width:100%;
+  aspect-ratio:16/10;
+  border-radius:14px;
+  margin-bottom:var(--sp-4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--cat-color, var(--accent)) 14%, rgba(255,255,255,.9)) 0%,
+    rgba(255,255,255,.72) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95);
+}
+.pub-cat-visual svg{
+  width:72%;
+  height:72%;
+  transition:transform 380ms cubic-bezier(.22,1,.36,1);
+}
+.pub-cat-card:hover .pub-cat-visual svg{
+  transform:scale(1.06) translateY(-2px);
+}
+.pub-cat-count{
+  position:absolute;
+  top:.65rem;
+  right:.65rem;
+  min-width:2.1rem;
+  height:2.1rem;
+  padding:0 .55rem;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-mono);
+  font-size:.95rem;
+  font-weight:700;
+  color:#fff;
+  background:var(--cat-color, var(--accent));
+  box-shadow:0 4px 12px color-mix(in srgb, var(--cat-color, var(--accent)) 40%, transparent);
+}
+.pub-cat-title{
+  font-family:var(--font-display);
+  font-size:1.08rem;
+  line-height:1.3;
+  font-weight:600;
+  color:var(--ink);
+  margin:0 0 var(--sp-4);
+  flex:1;
+}
+.pub-cat-card .project-readmore{
+  font-size:.82rem;
+  padding:.55rem 1.05rem;
+}
 </style></head><body>
 <title>Md Polash Ali · Biostatistician &amp; Researcher</title>
 <meta property="og:title" content="Md Polash Ali · Biostatistician &amp; Researcher"><meta property="og:type" content="website"><meta name="description" content="Md Polash Ali: Ph.D. student in Statistics at USF, biostatistician and researcher in public health, spatial epidemiology, and machine learning.">
@@ -1648,7 +1749,7 @@ footer{
           </div>
           <div class="fact">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5V6a2 2 0 0 1 2-2h9l5 5v10.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke-linejoin="round"/><path d="M14 4v5h5" stroke-linejoin="round"/></svg>
-            <div><dt>Field</dt><dd>Biostatistics, Public Health, Spatial Epidemiology</dd></div>
+            <div><dt>Field</dt><dd>Biostatistics, Public Health, Reliability Analysis, Machine Learning</dd></div>
           </div>
           <div class="fact">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20.2c1.4-3.4 4.2-5.2 7.5-5.2s6.1 1.8 7.5 5.2" stroke-linecap="round"/></svg>
@@ -1656,7 +1757,7 @@ footer{
           </div>
           <div class="fact">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 8h18M8 4v4" stroke-linecap="round"/></svg>
-            <div><dt>Languages</dt><dd>Bengali, English, Hindi</dd></div>
+            <div><dt>Languages</dt><dd>English, Bengali, Hindi</dd></div>
           </div>
         </dl>
       </aside>
@@ -1883,82 +1984,73 @@ footer{
         <h2 class="h2">What I've been testing</h2>
         <p class="lead">Statistics in public health research spanning substance use, food insecurity, autism spectrum disorder, and community mental health, along with the export-forecasting paper that started my research journey.</p>
         <div class="interests-row">
-          <span class="chip">Biostatistics &amp; Public Health</span>
+          <span class="chip">Biostatistics</span>
+          <span class="chip">Public Health</span>
+          <span class="chip">Reliability Analysis</span>
           <span class="chip">Machine Learning</span>
         </div>
       </div>
 
-      <div class="kpi-row">
-        <a class="kpi" href="#pub-published" style="--kpi-color:var(--good);">
-          <div class="kpi-head">
-            <p class="num tabular">3</p>
-            <span class="kpi-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            </span>
+      <div class="pub-cards-grid">
+        <!-- Box 1: Published Manuscripts -->
+        <article class="pub-cat-card" tabindex="0" role="button" aria-label="Open Published Manuscripts list" style="--cat-color:var(--good);" data-pub-kicker="Published Manuscripts · 3 Articles">
+          <div class="pub-cat-visual" aria-hidden="true">
+            <span class="pub-cat-count tabular">3</span>
+            <svg viewBox="0 0 140 90" fill="none">
+              <rect x="20" y="14" width="46" height="62" rx="6" fill="#fff" stroke="#16a34a" stroke-width="2.2"/>
+              <rect x="66" y="14" width="46" height="62" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+              <path d="M30 28h26M30 38h22M30 48h26M30 58h18" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+              <path d="M76 28h26M76 38h20M76 48h24" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+              <circle cx="98" cy="60" r="14" fill="#16a34a"/>
+              <path d="m92 60 4 4 8-8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
-          <p class="lbl">Published papers</p>
-        </a>
-        <a class="kpi" href="#pub-under-review" style="--kpi-color:var(--warn);">
-          <div class="kpi-head">
-            <p class="num tabular">2</p>
-            <span class="kpi-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </span>
-          </div>
-          <p class="lbl">Under review</p>
-        </a>
-        <a class="kpi" href="#pub-in-prep" style="--kpi-color:var(--info);">
-          <div class="kpi-head">
-            <p class="num tabular">1</p>
-            <span class="kpi-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            </span>
-          </div>
-          <p class="lbl">In preparation</p>
-        </a>
-        <a class="kpi" href="#pub-presented" style="--kpi-color:var(--data);">
-          <div class="kpi-head">
-            <p class="num tabular">2</p>
-            <span class="kpi-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m7 12 3-3 2 2 5-5"/></svg>
-            </span>
-          </div>
-          <p class="lbl">Conference talks &amp; posters</p>
-        </a>
-      </div>
+          <h3 class="pub-cat-title">Published Manuscripts</h3>
+          <button type="button" class="btn btn-primary project-readmore">See the articles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <template class="pub-full-tpl">
+            <h3><span class="badge badge-good">Published</span> Journal Articles</h3>
+            <ul class="pub-list" style="margin-top:var(--sp-5);">
+              <li class="pub-item">
+                <p class="pub-title">
+                  <span class="pub-authors"><strong class="pub-me">Ali, M.P.</strong>, Sadia, A.Z., &amp; Khanam, M. (2025).</span>
+                  <span class="pub-title-text"><a href="https://doi.org/10.3329/dujs.v73i2.82767" target="_blank" rel="noopener">ARIMA vs. ETS for RMG Export Forecasting of Bangladesh: A Comparative Study on Model Accuracy.</a></span>
+                </p>
+                <p class="pub-meta"><span class="venue">Dhaka University Journal of Science</span> · 73(2), 101–105</p>
+              </li>
+              <li class="pub-item">
+                <p class="pub-title">
+                  <span class="pub-authors">Ahmmad, M.R., <strong class="pub-me">Ali, M.P.</strong>, Ukpong, I., &amp; Pantazopoulos, H. (2026).</span>
+                  <span class="pub-title-text"><a href="https://doi.org/10.1016/j.cegh.2026.102494" target="_blank" rel="noopener">Sugar-sweetened beverage intake, food affordability, and autism spectrum disorder among young U.S. children: A national survey analysis.</a></span>
+                </p>
+                <p class="pub-meta"><span class="venue">Clinical Epidemiology and Global Health</span> · 42, 102494</p>
+              </li>
+              <li class="pub-item">
+                <p class="pub-title">
+                  <span class="pub-authors">Ahmmad, M.R., <strong class="pub-me">Ali, M.P.</strong>, Mazumder, S., &amp; Khan, M.T.F. (2027).</span>
+                  <span class="pub-title-text"><a href="https://doi.org/10.1002/hsr2.73561" target="_blank" rel="noopener">Differential Associations Between Psychiatric Multimorbidity and Substance Use Disorders Among Unemployed US Veterans: A Cross-Sectional Study.</a></span>
+                </p>
+                <p class="pub-meta"><span class="venue">Health Science Reports</span> · 10(1), e73561</p>
+              </li>
+            </ul>
+          </template>
+        </article>
 
-      <div class="pub-groups">
-        <div class="pub-group" id="pub-published">
-          <h3><span class="badge badge-good">Published</span> Journal Articles</h3>
-          <ul class="pub-list">
-            <li class="pub-item">
-              <p class="pub-title">
-                <span class="pub-authors"><strong class="pub-me">Ali, M.P.</strong>, Sadia, A.Z., &amp; Khanam, M. (2025).</span>
-                <span class="pub-title-text"><a href="https://doi.org/10.3329/dujs.v73i2.82767" target="_blank" rel="noopener">ARIMA vs. ETS for RMG Export Forecasting of Bangladesh: A Comparative Study on Model Accuracy.</a></span>
-              </p>
-              <p class="pub-meta"><span class="venue">Dhaka University Journal of Science</span> · 73(2), 101–105</p>
-            </li>
-            <li class="pub-item">
-              <p class="pub-title">
-                <span class="pub-authors">Ahmmad, M.R., <strong class="pub-me">Ali, M.P.</strong>, Ukpong, I., &amp; Pantazopoulos, H. (2026).</span>
-                <span class="pub-title-text"><a href="https://doi.org/10.1016/j.cegh.2026.102494" target="_blank" rel="noopener">Sugar-sweetened beverage intake, food affordability, and autism spectrum disorder among young U.S. children: A national survey analysis.</a></span>
-              </p>
-              <p class="pub-meta"><span class="venue">Clinical Epidemiology and Global Health</span> · 42, 102494</p>
-            </li>
-            <li class="pub-item">
-              <p class="pub-title">
-                <span class="pub-authors">Ahmmad, M.R., <strong class="pub-me">Ali, M.P.</strong>, Mazumder, S., &amp; Khan, M.T.F. (2027).</span>
-                <span class="pub-title-text"><a href="https://doi.org/10.1002/hsr2.73561" target="_blank" rel="noopener">Differential Associations Between Psychiatric Multimorbidity and Substance Use Disorders Among Unemployed US Veterans: A Cross-Sectional Study.</a></span>
-              </p>
-              <p class="pub-meta"><span class="venue">Health Science Reports</span> · 10(1), e73561</p>
-            </li>
-          </ul>
-        </div>
-
-        <div class="pub-pair">
-          <div class="pub-group" id="pub-under-review">
-            <h3><span class="badge badge-warn">Under Review</span> Journal Articles</h3>
-            <ul class="pub-list">
+        <!-- Box 2: Manuscripts Under Review -->
+        <article class="pub-cat-card" tabindex="0" role="button" aria-label="Open Manuscripts Under Review list" style="--cat-color:var(--warn);" data-pub-kicker="Manuscripts Under Review · 2 Articles">
+          <div class="pub-cat-visual" aria-hidden="true">
+            <span class="pub-cat-count tabular">2</span>
+            <svg viewBox="0 0 140 90" fill="none">
+              <rect x="28" y="12" width="58" height="66" rx="7" fill="#fff" stroke="#d97706" stroke-width="2.2"/>
+              <path d="M40 28h34M40 38h28M40 48h32M40 58h20" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+              <circle cx="92" cy="54" r="16" fill="#fffbeb" stroke="#d97706" stroke-width="2.6"/>
+              <path d="M92 45v9l6 3.5" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="pub-cat-title">Manuscripts Under Review</h3>
+          <button type="button" class="btn btn-primary project-readmore">See the articles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <template class="pub-full-tpl">
+            <h3><span class="badge badge-warn">Under Review</span> Manuscripts</h3>
+            <ul class="pub-list" style="margin-top:var(--sp-5);">
               <li class="pub-item">
                 <p class="pub-title">
                   <span class="pub-authors">Ahmmad, M.R., <strong class="pub-me">Ali, M.P.</strong>, &amp; Faruque, F.</span>
@@ -1974,11 +2066,24 @@ footer{
                 <p class="pub-meta"><span class="venue">Journal of Child and Family Studies</span></p>
               </li>
             </ul>
-          </div>
+          </template>
+        </article>
 
-          <div class="pub-group" id="pub-in-prep">
+        <!-- Box 3: Manuscripts in Preparation -->
+        <article class="pub-cat-card" tabindex="0" role="button" aria-label="Open Manuscripts in Preparation list" style="--cat-color:var(--info);" data-pub-kicker="Manuscripts in Preparation · 1 Manuscript">
+          <div class="pub-cat-visual" aria-hidden="true">
+            <span class="pub-cat-count tabular">1</span>
+            <svg viewBox="0 0 140 90" fill="none">
+              <rect x="26" y="14" width="60" height="64" rx="7" fill="#fff" stroke="#4f46e5" stroke-width="2.2"/>
+              <path d="M38 30h34M38 40h26M38 50h30M38 60h18" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+              <path d="M84 58 106 36a5.5 5.5 0 0 1 7.8 7.8L91.8 65.8 80 69l4-11Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="pub-cat-title">Manuscripts in Preparation</h3>
+          <button type="button" class="btn btn-primary project-readmore">See the articles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <template class="pub-full-tpl">
             <h3><span class="badge badge-info">In Preparation</span> Manuscripts</h3>
-            <ul class="pub-list">
+            <ul class="pub-list" style="margin-top:var(--sp-5);">
               <li class="pub-item">
                 <p class="pub-title">
                   <span class="pub-authors"><strong class="pub-me">Ali, M.P.</strong>, Ahmed, I., Ukpong, I., &amp; Ahmmad, M.R.</span>
@@ -1986,28 +2091,45 @@ footer{
                 </p>
               </li>
             </ul>
-          </div>
-        </div>
+          </template>
+        </article>
 
-        <div class="pub-group" id="pub-presented">
-          <h3><span class="badge badge-info" style="background:var(--surface-2);color:var(--data);">Presented</span> Conferences &amp; Abstracts</h3>
-          <ul class="pub-list">
-            <li class="pub-item">
-              <p class="pub-title">
-                <span class="pub-authors">Ahmmad, M.R., Khan, M.T.F., Faruque, F., <strong class="pub-me">Ali, M.P.</strong>, &amp; Zhang, X. (2026).</span>
-                <span class="pub-title-text"><a href="https://ww2.amstat.org/meetings/jsm/2026/onlineprogram/abstract.cfm?sid=6997&amp;tid=7706" target="_blank" rel="noopener">A Community-level Mental Health Burden Index: Development, Validation and Spatial Vulnerability.</a></span>
-              </p>
-              <p class="pub-meta"><span class="venue">Joint Statistical Meetings 2026</span> · Presented</p>
-            </li>
-            <li class="pub-item">
-              <p class="pub-title">
-                <span class="pub-authors">Ukpong, I., <strong class="pub-me">Ali, M.P.</strong>, Pantazopoulos, H., &amp; Ahmmad, M.R. (2026).</span>
-                <span class="pub-title-text">Frequency Patterns of Sugar-Sweetened Beverage Intake and Autism.</span>
-              </p>
-              <p class="pub-meta"><span class="venue">USF Research Day</span> · Poster #132</p>
-            </li>
-          </ul>
-        </div>
+        <!-- Box 4: Conference Talks and Posters -->
+        <article class="pub-cat-card" tabindex="0" role="button" aria-label="Open Conference Talks and Posters list" style="--cat-color:var(--data);" data-pub-kicker="Conference Talks and Posters · 2 Presentations">
+          <div class="pub-cat-visual" aria-hidden="true">
+            <span class="pub-cat-count tabular">2</span>
+            <svg viewBox="0 0 140 90" fill="none">
+              <rect x="24" y="14" width="92" height="52" rx="7" fill="#fff" stroke="#0067b8" stroke-width="2.2"/>
+              <path d="M70 66v12M52 78h36" stroke="#0067b8" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="38" y="42" width="11" height="16" rx="2" fill="#bae6fd"/>
+              <rect x="55" y="34" width="11" height="24" rx="2" fill="#7dd3fc"/>
+              <rect x="72" y="26" width="11" height="32" rx="2" fill="#38bdf8"/>
+              <rect x="89" y="22" width="11" height="36" rx="2" fill="#0067b8"/>
+              <path d="M40 36 58 28 76 23 96 19" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+          <h3 class="pub-cat-title">Conference Talks and Posters</h3>
+          <button type="button" class="btn btn-primary project-readmore">See the articles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          <template class="pub-full-tpl">
+            <h3><span class="badge badge-info" style="background:var(--surface-2);color:var(--data);">Presented</span> Conference Talks &amp; Posters</h3>
+            <ul class="pub-list" style="margin-top:var(--sp-5);">
+              <li class="pub-item">
+                <p class="pub-title">
+                  <span class="pub-authors">Ahmmad, M.R., Khan, M.T.F., Faruque, F., <strong class="pub-me">Ali, M.P.</strong>, &amp; Zhang, X. (2026).</span>
+                  <span class="pub-title-text"><a href="https://ww2.amstat.org/meetings/jsm/2026/onlineprogram/abstract.cfm?sid=6997&amp;tid=7706" target="_blank" rel="noopener">A Community-level Mental Health Burden Index: Development, Validation and Spatial Vulnerability.</a></span>
+                </p>
+                <p class="pub-meta"><span class="venue">Joint Statistical Meetings 2026</span> · Presented</p>
+              </li>
+              <li class="pub-item">
+                <p class="pub-title">
+                  <span class="pub-authors">Ukpong, I., <strong class="pub-me">Ali, M.P.</strong>, Pantazopoulos, H., &amp; Ahmmad, M.R. (2026).</span>
+                  <span class="pub-title-text">Frequency Patterns of Sugar-Sweetened Beverage Intake and Autism.</span>
+                </p>
+                <p class="pub-meta"><span class="venue">USF Research Day</span> · Poster #132</p>
+              </li>
+            </ul>
+          </template>
+        </article>
       </div>
 
     </div>
@@ -2075,14 +2197,14 @@ footer{
           <h3>Languages</h3>
           <div class="lang-bars">
             <div class="lang-bar-row">
+              <span class="name">English</span>
+              <span class="lang-bar-track"><span class="lang-bar-fill" style="width:90%;"></span></span>
+              <span class="lvl">FLUENT</span>
+            </div>
+            <div class="lang-bar-row">
               <span class="name">Bengali</span>
               <span class="lang-bar-track"><span class="lang-bar-fill" style="width:100%;"></span></span>
               <span class="lvl">NATIVE</span>
-            </div>
-            <div class="lang-bar-row">
-              <span class="name">English</span>
-              <span class="lang-bar-track"><span class="lang-bar-fill" style="width:82%;"></span></span>
-              <span class="lvl">FLUENT</span>
             </div>
             <div class="lang-bar-row">
               <span class="name">Hindi</span>
@@ -2321,7 +2443,7 @@ footer{
   // ---- staggered fade-up reveal + KPI count-up ----
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealTargets = Array.prototype.slice.call(document.querySelectorAll(
-    '.section-head, .tl-item, .kpi, .pub-item, .project-card, .skill-group, .honor-card, .p-card, .fact-card, .contact-link'
+    '.section-head, .tl-item, .kpi, .pub-cat-card, .pub-item, .project-card, .skill-group, .honor-card, .p-card, .fact-card, .contact-link'
   ));
 
   function animateCounter(el){
@@ -2401,6 +2523,29 @@ footer{
       if (e.key === 'Enter' || e.key === ' '){
         e.preventDefault();
         openProjectModal(card);
+      }
+    });
+  });
+
+  // ---- publications: clickable 4-column category cards opening full-size modal ----
+  function openPubModal(card){
+    if (!modal || !modalBody) return;
+    var tpl = card.querySelector('template.pub-full-tpl');
+    if (!tpl) return;
+    if (modalKicker) modalKicker.textContent = card.getAttribute('data-pub-kicker') || '';
+    modalBody.innerHTML = '';
+    modalBody.appendChild(tpl.content.cloneNode(true));
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+    modalBody.scrollTop = 0;
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('#research .pub-cat-card')).forEach(function(card){
+    card.addEventListener('click', function(){ openPubModal(card); });
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openPubModal(card);
       }
     });
   });
