@@ -1021,6 +1021,206 @@ a:hover{color:var(--accent);}
     transition:none !important;
   }
 }
+
+/* ---- KPI icons & side-by-side publication columns ---- */
+.kpi-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+}
+.kpi-icon{
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  color:var(--kpi-color, var(--accent));
+  background:color-mix(in srgb, var(--kpi-color, var(--accent)) 12%, transparent);
+  transition:transform 280ms cubic-bezier(.34,1.56,.64,1), background 240ms ease;
+}
+.kpi-icon svg{width:20px;height:20px;}
+.kpi:hover .kpi-icon{
+  transform:scale(1.1) rotate(-4deg);
+  background:color-mix(in srgb, var(--kpi-color, var(--accent)) 18%, transparent);
+}
+
+.pub-pair{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:var(--sp-6);
+  align-items:start;
+}
+@media (min-width:860px){
+  .pub-pair{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+/* ---- 3-column Research Projects preview grid & full-size modal ---- */
+.project-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:var(--sp-5);
+}
+@media (min-width:960px){
+  .project-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+.project-card{
+  display:flex;
+  flex-direction:column;
+  cursor:pointer;
+  padding:var(--sp-5);
+  height:100%;
+}
+.project-thumb{
+  width:100%;
+  aspect-ratio:16/10;
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#fff;
+  margin-bottom:var(--sp-4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:.35rem;
+}
+.project-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transition:transform 420ms cubic-bezier(.22,1,.36,1);
+}
+.project-card:hover .project-thumb img{
+  transform:scale(1.04);
+}
+.project-card-title{
+  font-family:var(--font-display);
+  font-size:1.25rem;
+  font-weight:600;
+  margin:0;
+  color:var(--accent);
+}
+.project-card-subtitle{
+  font-family:var(--font-display);
+  font-size:1.05rem;
+  line-height:1.35;
+  font-weight:600;
+  color:var(--ink);
+  margin:.4rem 0 0;
+}
+.project-intro{
+  color:var(--ink-soft);
+  font-size:.9rem;
+  line-height:1.62;
+  margin:.65rem 0 var(--sp-5);
+  flex:1;
+}
+.project-readmore{
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  align-self:flex-start;
+  margin-top:auto;
+}
+.project-readmore svg{
+  width:15px;height:15px;
+  transition:transform 240ms cubic-bezier(.22,1,.36,1);
+}
+.project-card:hover .project-readmore svg{
+  transform:translateX(4px);
+}
+
+/* Full-size Project Modal */
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(18px) scale(.97);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+.project-modal{
+  width:min(940px, calc(100vw - 2rem));
+  max-height:88vh;
+  margin:auto;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:0 24px 70px rgba(15,23,42,.28);
+  overflow:hidden;
+}
+.project-modal[open]{
+  display:flex;
+  flex-direction:column;
+  animation:modalIn 280ms cubic-bezier(.22,1,.36,1) both;
+}
+.project-modal::backdrop{
+  background:rgba(15,23,42,.58);
+  backdrop-filter:blur(4px);
+}
+.project-modal-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1rem 1.5rem;
+  border-bottom:1px solid var(--line);
+  background:var(--surface);
+  flex:none;
+}
+.project-modal-close{
+  appearance:none;
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  color:var(--ink);
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.25rem;
+  line-height:1;
+  cursor:pointer;
+  transition:background 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+.project-modal-close:hover{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+  transform:rotate(90deg);
+}
+.project-modal-body{
+  padding:clamp(1.25rem,3vw,2rem);
+  overflow-y:auto;
+}
+.project-modal-body h3{
+  font-family:var(--font-display);
+  font-size:clamp(1.35rem,1.1rem + 1vw,1.8rem);
+  line-height:1.25;
+  margin:0;
+  color:var(--ink);
+}
+.project-modal-figure{
+  margin:0 0 var(--sp-5);
+  border-radius:var(--radius-md);
+  border:1px solid var(--line);
+  background:#fff;
+  padding:.6rem;
+  text-align:center;
+}
+.project-modal-figure img{
+  max-height:360px;
+  width:auto;
+  max-width:100%;
+  margin:0 auto;
+  display:block;
+}
+.project-modal .project-file-list{
+  position:static;
+  margin-top:.65rem;
+  box-shadow:none;
+}
 </style>
 
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1242,19 +1442,39 @@ a:hover{color:var(--accent);}
 
       <div class="kpi-row">
         <a class="kpi" href="#pub-published" style="--kpi-color:var(--good);">
-          <p class="num tabular">3</p>
+          <div class="kpi-head">
+            <p class="num tabular">3</p>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+          </div>
           <p class="lbl">Published papers</p>
         </a>
         <a class="kpi" href="#pub-under-review" style="--kpi-color:var(--warn);">
-          <p class="num tabular">1</p>
+          <div class="kpi-head">
+            <p class="num tabular">2</p>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+          </div>
           <p class="lbl">Under review</p>
         </a>
         <a class="kpi" href="#pub-in-prep" style="--kpi-color:var(--info);">
-          <p class="num tabular">1</p>
+          <div class="kpi-head">
+            <p class="num tabular">1</p>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+          </div>
           <p class="lbl">In preparation</p>
         </a>
         <a class="kpi" href="#pub-presented" style="--kpi-color:var(--data);">
-          <p class="num tabular">2</p>
+          <div class="kpi-head">
+            <p class="num tabular">2</p>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m7 12 3-3 2 2 5-5"/></svg>
+            </span>
+          </div>
           <p class="lbl">Conference talks &amp; posters</p>
         </a>
       </div>
@@ -1287,29 +1507,38 @@ a:hover{color:var(--accent);}
           </ul>
         </div>
 
-        <div class="pub-group" id="pub-under-review">
-          <h3><span class="badge badge-warn">Under Review</span> Journal Articles</h3>
-          <ul class="pub-list">
-            <li class="pub-item">
-              <p class="pub-title">
-                <span class="pub-authors">Ahmmad, M.R., <strong class="pub-me">Ali, M.P.</strong>, &amp; Faruque, F. (2026).</span>
-                <span class="pub-title-text">Co-Occurring Substance Use and Mental Health Disorders Among Educated Adults Experiencing Homelessness in the United States: A Spatiotemporal and Machine-Learning Analysis.</span>
-              </p>
-              <p class="pub-meta"><span class="venue">RSPH Public Health</span></p>
-            </li>
-          </ul>
-        </div>
+        <div class="pub-pair">
+          <div class="pub-group" id="pub-under-review">
+            <h3><span class="badge badge-warn">Under Review</span> Journal Articles</h3>
+            <ul class="pub-list">
+              <li class="pub-item">
+                <p class="pub-title">
+                  <span class="pub-authors">Ahmmad, M.R., <strong class="pub-me">Ali, M.P.</strong>, &amp; Faruque, F.</span>
+                  <span class="pub-title-text">Co-Occurring Substance Use and Mental Health Disorders Among Educated Adults Experiencing Homelessness in the United States: A Spatiotemporal and Machine-Learning Analysis.</span>
+                </p>
+                <p class="pub-meta"><span class="venue">Public Health</span></p>
+              </li>
+              <li class="pub-item">
+                <p class="pub-title">
+                  <span class="pub-authors">Ahmmad, M.R., Gazi, T., <strong class="pub-me">Ali, M.P.</strong>, &amp; Wilborn, A.P.</span>
+                  <span class="pub-title-text">Cumulative family adversity and ADHD severity in U.S. children: A nationally representative study.</span>
+                </p>
+                <p class="pub-meta"><span class="venue">Journal of Child and Family Studies</span></p>
+              </li>
+            </ul>
+          </div>
 
-        <div class="pub-group" id="pub-in-prep">
-          <h3><span class="badge badge-info">In Preparation</span> Manuscripts</h3>
-          <ul class="pub-list">
-            <li class="pub-item">
-              <p class="pub-title">
-                <span class="pub-authors"><strong class="pub-me">Ali, M.P.</strong>, Ukpong, I., &amp; Ahmmad, M.R.</span>
-                <span class="pub-title-text">Differential Associations Between Higher Birth Order and Autism Spectrum Disorder with Family Dynamics Among African-American Children.</span>
-              </p>
-            </li>
-          </ul>
+          <div class="pub-group" id="pub-in-prep">
+            <h3><span class="badge badge-info">In Preparation</span> Manuscripts</h3>
+            <ul class="pub-list">
+              <li class="pub-item">
+                <p class="pub-title">
+                  <span class="pub-authors"><strong class="pub-me">Ali, M.P.</strong>, Ahmed, I., Ukpong, I., &amp; Ahmmad, M.R.</span>
+                  <span class="pub-title-text">Differential Associations Between Higher Birth Order and Autism Spectrum Disorder with Family Dynamics Among African-American Children.</span>
+                </p>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div class="pub-group" id="pub-presented">
@@ -1344,73 +1573,119 @@ a:hover{color:var(--accent);}
       <p class="lead">Applied research projects, with summaries and supporting materials.</p>
     </div>
     <div class="project-grid">
-      <article class="project-card">
-        <div class="project-topline"><span class="project-kicker">Project 03 · Fall 2026 · MAT 6908 Independent Study</span></div>
-        <h3>A Spatially-Decorrelated Deep Survival Framework: Inverse Probability of Censoring Weighted Neural Network Generalized Least Squares (IPCW-NNGLS)</h3>
-        <p class="project-description">Reliability modeling of multi-GPU server clusters faces both spatial autocorrelation across co-located cabinets and right-censored failure times from administrative cutoffs and Double-Bit Errors (DBE). This study formulates and benchmarks IPCW-NNGLS, unifying Nearest Neighbor Gaussian Process (NNGP) Cholesky residual whitening with Kaplan–Meier, raw Cause-Specific Cox, and Stabilized Cause-Specific Cox IPCW weights across 100 independent training replications on an On-The-Board (OTB) GPU failure dataset (N = 10,000; 200 cabinets; 12 hardware covariates).</p>
-        <div class="project-method" aria-label="Project methods and themes"><span class="chip">Spatial survival analysis</span><span class="chip">NNGP Cholesky whitening</span><span class="chip">Stabilized Cox-IPCW</span><span class="chip">Deep neural networks (PyTorch)</span><span class="chip">Spatial BLUP kriging</span><span class="chip">Python &amp; R (BRISC)</span></div>
-        <div class="project-results" aria-label="Key project results"><div class="project-result"><strong>5.9–10.9%</strong><span>lower pooled MSE vs. non-spatial WERNN (moderate &amp; heavy censoring)</span></div><div class="project-result"><strong>3.4×</strong><span>smaller baseline bootstrap SD via Stabilized Cox-IPCW vs. raw Cox</span></div><div class="project-result"><strong>0.8262 / 0.9146</strong><span>C-Index &amp; AUC(7 yr) with exact 200-cabinet BLUP (−14.4% MSE)</span></div></div>
-        <ul class="project-findings"><li>Across R = 100 independent replications under four censoring regimes (39.2%, 50.8%, 65.0%, and 78.3%) with validation early stopping, all spatial NN-GLS architectures outperformed the non-spatial deep survival baseline (WERNN) under moderate and heavy censoring with non-overlapping 95% bootstrap confidence intervals, cutting censored-tail error (t ≥ 8.0 yrs) by 10–13%.</li><li>Replacing unstabilized raw Cox-IPCW weights with Stabilized Cause-Specific Cox weights reduced pooled MSE by 1.9–8.4% across all regimes while shrinking Baseline bootstrap standard deviation by 3.4× (0.00054 → 0.00016).</li><li>Retaining true discrete cabinet coordinates avoided jitter-induced spatial distortion, and adding exact 200-cabinet spatial BLUP kriging at prediction time reduced moderate-censoring MSE from 0.0926 to 0.0793 (−14.4%) in under 3.5 seconds.</li></ul>
-        <p class="project-note">Evaluated on simulated multi-GPU cluster failure data (N = 10,000; held-out test cohort N = 912) under the supervision of Dr. Jie Min, Department of Mathematics &amp; Statistics, University of South Florida.</p>
-        <div class="project-links">
-          <details class="project-files">
-            <summary class="btn btn-primary">Data &amp; Scripts</summary>
-            <ul class="project-file-list">
-              <li><a href="ipcw_nngls/gpu_failure_data.csv" download>gpu_failure_data.csv <span>Simulated OTB GPU failure dataset (N = 10,000; 200 cabinets)</span></a></li>
-              <li><a href="ipcw_nngls/ipcw_weights.py" download>ipcw_weights.py <span>Kaplan–Meier, raw Cox, and Stabilized Cox IPCW estimators</span></a></li>
-              <li><a href="ipcw_nngls/models.py" download>models.py <span>NN-GLS, IPCW-NNGLS, and WERNN PyTorch architectures</span></a></li>
-              <li><a href="ipcw_nngls/metrics.py" download>metrics.py <span>Pooled MSE, Uno/Cox concordance, and IPCW time-dependent AUC</span></a></li>
-              <li><a href="ipcw_nngls/04_benchmark_all_methods.py" download>04_benchmark_all_methods.py <span>100-replication benchmark across four censoring regimes</span></a></li>
-              <li><a href="ipcw_nngls/06_phase2_diagnostics.py" download>06_phase2_diagnostics.py <span>Hyperparameter, exact 200-cabinet BLUP, and unique-location diagnostics</span></a></li>
-            </ul>
-          </details>
-          <a class="btn btn-secondary" href="IPCW_NNGLS_Project_Report.pdf" target="_blank" rel="noopener">Project Report</a>
+      <article class="project-card" tabindex="0" role="button" aria-label="Open Project 1 details" data-project-kicker="Project 1 · Fall 2026 · MAT 6908 Independent Study">
+        <div class="project-topline">
+          <h3 class="project-card-title">Project 1</h3>
+          <span class="project-kicker">Fall 2026 · MAT 6908</span>
         </div>
+        <div class="project-thumb">
+          <img src="project-thumbs/project1-ipcw.png" alt="IPCW-NNGLS mean failure-time recovery and censored-tail MSE plot" loading="lazy">
+        </div>
+        <h4 class="project-card-subtitle">A Spatially-Decorrelated Deep Survival Framework (IPCW-NNGLS)</h4>
+        <p class="project-intro">Unifies Nearest Neighbor Gaussian Process (NNGP) residual whitening with Kaplan–Meier and Cause-Specific Cox IPCW weights to model GPU cluster failure times under spatial dependence and right-censoring.</p>
+        <button type="button" class="btn btn-primary project-readmore">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        <template class="project-full-tpl">
+          <figure class="project-modal-figure"><img src="project-thumbs/project1-ipcw.png" alt="IPCW-NNGLS mean failure-time recovery and censored-tail MSE plot"></figure>
+          <h3>A Spatially-Decorrelated Deep Survival Framework: Inverse Probability of Censoring Weighted Neural Network Generalized Least Squares (IPCW-NNGLS)</h3>
+          <p class="project-description">Reliability modeling of multi-GPU server clusters faces both spatial autocorrelation across co-located cabinets and right-censored failure times from administrative cutoffs and Double-Bit Errors (DBE). This study formulates and benchmarks IPCW-NNGLS, unifying Nearest Neighbor Gaussian Process (NNGP) Cholesky residual whitening with Kaplan–Meier, raw Cause-Specific Cox, and Stabilized Cause-Specific Cox IPCW weights across 100 independent training replications on an On-The-Board (OTB) GPU failure dataset (N = 10,000; 200 cabinets; 12 hardware covariates).</p>
+          <div class="project-method" aria-label="Project methods and themes"><span class="chip">Spatial survival analysis</span><span class="chip">NNGP Cholesky whitening</span><span class="chip">Stabilized Cox-IPCW</span><span class="chip">Deep neural networks (PyTorch)</span><span class="chip">Spatial BLUP kriging</span><span class="chip">Python &amp; R (BRISC)</span></div>
+          <div class="project-results" aria-label="Key project results"><div class="project-result"><strong>5.9–10.9%</strong><span>lower pooled MSE vs. non-spatial WERNN (moderate &amp; heavy censoring)</span></div><div class="project-result"><strong>3.4×</strong><span>smaller baseline bootstrap SD via Stabilized Cox-IPCW vs. raw Cox</span></div><div class="project-result"><strong>0.8262 / 0.9146</strong><span>C-Index &amp; AUC(7 yr) with exact 200-cabinet BLUP (−14.4% MSE)</span></div></div>
+          <ul class="project-findings"><li>Across R = 100 independent replications under four censoring regimes (39.2%, 50.8%, 65.0%, and 78.3%) with validation early stopping, all spatial NN-GLS architectures outperformed the non-spatial deep survival baseline (WERNN) under moderate and heavy censoring with non-overlapping 95% bootstrap confidence intervals, cutting censored-tail error (t ≥ 8.0 yrs) by 10–13%.</li><li>Replacing unstabilized raw Cox-IPCW weights with Stabilized Cause-Specific Cox weights reduced pooled MSE by 1.9–8.4% across all regimes while shrinking Baseline bootstrap standard deviation by 3.4× (0.00054 → 0.00016).</li><li>Retaining true discrete cabinet coordinates avoided jitter-induced spatial distortion, and adding exact 200-cabinet spatial BLUP kriging at prediction time reduced moderate-censoring MSE from 0.0926 to 0.0793 (−14.4%) in under 3.5 seconds.</li></ul>
+          <p class="project-note">Evaluated on simulated multi-GPU cluster failure data (N = 10,000; held-out test cohort N = 912) under the supervision of Dr. Jie Min, Department of Mathematics &amp; Statistics, University of South Florida.</p>
+          <div class="project-links">
+            <details class="project-files">
+              <summary class="btn btn-primary">Data &amp; Scripts</summary>
+              <ul class="project-file-list">
+                <li><a href="ipcw_nngls/gpu_failure_data.csv" download>gpu_failure_data.csv <span>Simulated OTB GPU failure dataset (N = 10,000; 200 cabinets)</span></a></li>
+                <li><a href="ipcw_nngls/ipcw_weights.py" download>ipcw_weights.py <span>Kaplan–Meier, raw Cox, and Stabilized Cox IPCW estimators</span></a></li>
+                <li><a href="ipcw_nngls/models.py" download>models.py <span>NN-GLS, IPCW-NNGLS, and WERNN PyTorch architectures</span></a></li>
+                <li><a href="ipcw_nngls/metrics.py" download>metrics.py <span>Pooled MSE, Uno/Cox concordance, and IPCW time-dependent AUC</span></a></li>
+                <li><a href="ipcw_nngls/04_benchmark_all_methods.py" download>04_benchmark_all_methods.py <span>100-replication benchmark across four censoring regimes</span></a></li>
+                <li><a href="ipcw_nngls/06_phase2_diagnostics.py" download>06_phase2_diagnostics.py <span>Hyperparameter, exact 200-cabinet BLUP, and unique-location diagnostics</span></a></li>
+              </ul>
+            </details>
+            <a class="btn btn-secondary" href="IPCW_NNGLS_Project_Report.pdf" target="_blank" rel="noopener">Project Report</a>
+          </div>
+        </template>
       </article>
-      <article class="project-card">
-        <div class="project-topline"><span class="project-kicker">Project 02 · Spring 2026 · STA 6167</span></div>
-        <h3>Regression-Based Bias Correction of Seoul’s LDAPS Temperature Forecasts</h3>
-        <p class="project-description">This project evaluates whether regression-based post-processing can correct next-day maximum temperature forecasts from the LDAPS numerical weather prediction model. Using summer observations from 25 Seoul weather stations across 2013–2017, the analysis models forecast error as observed temperature minus the raw forecast, then applies the estimated correction to the forecast.</p>
-        <div class="project-method" aria-label="Project methods and themes"><span class="chip">Exploratory data analysis</span><span class="chip">AIC stepwise selection</span><span class="chip">Weighted least squares</span><span class="chip">Bias correction</span><span class="chip">R</span></div>
-        <div class="project-results" aria-label="Key project results"><div class="project-result"><strong>+0.621°C</strong><span>mean raw forecast bias (cold)</span></div><div class="project-result"><strong>1.709 → 1.504°C</strong><span>RMSE before and after correction</span></div><div class="project-result"><strong>0.698 → 0.766</strong><span>R² before and after correction</span></div></div>
-        <ul class="project-findings"><li>The final weighted regression model used 27 parameters to estimate forecast bias; its test-set bias-prediction RMSE was 1.516°C.</li><li>Across the full study sample, bias correction reduced the mean forecast error from +0.621°C to −0.033°C and reduced RMSE by about 12%.</li><li>The analysis is limited to Seoul summers. Its random train/test split includes the same stations and study years on both sides, and residual diagnostics indicate some nonlinearity remains.</li></ul>
-        <p class="project-note">Results are observational and describe forecast performance in this dataset; they do not establish performance for other regions or seasons.</p>
-        <div class="project-links">
-          <details class="project-files">
-            <summary class="btn btn-primary">Data &amp; Scripts</summary>
-            <ul class="project-file-list">
-              <li><a href="temp.csv" download>temp.csv <span>Analysis dataset</span></a></li>
-              <li><a href="Final%20Rcodes.Rmd" download>Final Rcodes.Rmd <span>Reproducible analysis and model development</span></a></li>
-            </ul>
-          </details>
-          <a class="btn btn-secondary" href="STA6167_Final_project%20(1).pdf" target="_blank" rel="noopener">Project Report</a>
-          <a class="btn btn-secondary" href="Final%20Presentation%20ALI.pdf" target="_blank" rel="noopener">Presentation</a>
-          <a class="btn btn-secondary" href="Project%20Video.mp4" target="_blank" rel="noopener">Project Video</a>
+
+      <article class="project-card" tabindex="0" role="button" aria-label="Open Project 2 details" data-project-kicker="Project 2 · Spring 2026 · STA 6167">
+        <div class="project-topline">
+          <h3 class="project-card-title">Project 2</h3>
+          <span class="project-kicker">Spring 2026 · STA 6167</span>
         </div>
+        <div class="project-thumb">
+          <img src="project-thumbs/project2-ldaps.png" alt="Uncorrected vs. bias-corrected LDAPS temperature forecast comparison" loading="lazy">
+        </div>
+        <h4 class="project-card-subtitle">Regression-Based Bias Correction of Seoul’s LDAPS Temperature Forecasts</h4>
+        <p class="project-intro">Evaluates weighted least squares post-processing to correct next-day maximum temperature forecasts across 25 Seoul weather stations (2013–2017), cutting RMSE by ~12% and raising R² from 0.698 to 0.766.</p>
+        <button type="button" class="btn btn-primary project-readmore">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        <template class="project-full-tpl">
+          <figure class="project-modal-figure"><img src="project-thumbs/project2-ldaps.png" alt="Uncorrected vs. bias-corrected LDAPS temperature forecast comparison"></figure>
+          <h3>Regression-Based Bias Correction of Seoul’s LDAPS Temperature Forecasts</h3>
+          <p class="project-description">This project evaluates whether regression-based post-processing can correct next-day maximum temperature forecasts from the LDAPS numerical weather prediction model. Using summer observations from 25 Seoul weather stations across 2013–2017, the analysis models forecast error as observed temperature minus the raw forecast, then applies the estimated correction to the forecast.</p>
+          <div class="project-method" aria-label="Project methods and themes"><span class="chip">Exploratory data analysis</span><span class="chip">AIC stepwise selection</span><span class="chip">Weighted least squares</span><span class="chip">Bias correction</span><span class="chip">R</span></div>
+          <div class="project-results" aria-label="Key project results"><div class="project-result"><strong>+0.621°C</strong><span>mean raw forecast bias (cold)</span></div><div class="project-result"><strong>1.709 → 1.504°C</strong><span>RMSE before and after correction</span></div><div class="project-result"><strong>0.698 → 0.766</strong><span>R² before and after correction</span></div></div>
+          <ul class="project-findings"><li>The final weighted regression model used 27 parameters to estimate forecast bias; its test-set bias-prediction RMSE was 1.516°C.</li><li>Across the full study sample, bias correction reduced the mean forecast error from +0.621°C to −0.033°C and reduced RMSE by about 12%.</li><li>The analysis is limited to Seoul summers. Its random train/test split includes the same stations and study years on both sides, and residual diagnostics indicate some nonlinearity remains.</li></ul>
+          <p class="project-note">Results are observational and describe forecast performance in this dataset; they do not establish performance for other regions or seasons.</p>
+          <div class="project-links">
+            <details class="project-files">
+              <summary class="btn btn-primary">Data &amp; Scripts</summary>
+              <ul class="project-file-list">
+                <li><a href="temp.csv" download>temp.csv <span>Analysis dataset</span></a></li>
+                <li><a href="Final%20Rcodes.Rmd" download>Final Rcodes.Rmd <span>Reproducible analysis and model development</span></a></li>
+              </ul>
+            </details>
+            <a class="btn btn-secondary" href="STA6167_Final_project%20(1).pdf" target="_blank" rel="noopener">Project Report</a>
+            <a class="btn btn-secondary" href="Final%20Presentation%20ALI.pdf" target="_blank" rel="noopener">Presentation</a>
+            <a class="btn btn-secondary" href="Project%20Video.mp4" target="_blank" rel="noopener">Project Video</a>
+          </div>
+        </template>
       </article>
-      <article class="project-card">
-        <div class="project-topline"><span class="project-kicker">Project 01 · Fall 2025</span></div>
-        <h3>Quantifying the Influence of Socioeconomic and Public Health Predictors on Life Expectancy</h3>
-        <p class="project-description">This study examines how socioeconomic conditions and public health burdens relate to life expectancy across 183 countries in 2015. Multiple linear regression was used to estimate the independent associations of candidate predictors, assess multicollinearity, and select a more parsimonious model through backward stepwise regression.</p>
-        <div class="project-method" aria-label="Project methods and themes"><span class="chip">Multiple linear regression</span><span class="chip">Exploratory data analysis</span><span class="chip">Multicollinearity diagnostics</span><span class="chip">Backward stepwise selection</span><span class="chip">R</span></div>
-        <div class="project-results" aria-label="Key project results"><div class="project-result"><strong>183</strong><span>countries observed in 2015</span></div><div class="project-result"><strong>0.8715</strong><span>adjusted R² for the final model</span></div><div class="project-result"><strong>7</strong><span>predictors retained in the final model</span></div></div>
-        <ul class="project-findings"><li>Average years of schooling had the strongest positive association in the final model: about 0.70 additional years of life expectancy per additional year of schooling, holding the other model variables constant.</li><li>Adult mortality, HIV death rate, early-childhood thinness, polio immunization deficit, and developing-country status were negatively associated with life expectancy; log GDP per capita was positively associated.</li><li>The final model retained schooling, log GDP per capita, adult mortality, log HIV death rate, log early-childhood thinness, log polio immunization deficit, and country status.</li></ul>
-        <p class="project-note">The findings describe adjusted associations in cross-sectional country-level data; they should not be interpreted as causal effects.</p>
-        <div class="project-links">
-          <details class="project-files">
-            <summary class="btn btn-primary">Data &amp; Scripts</summary>
-            <ul class="project-file-list">
-              <li><a href="Life%20Expectancy%20Data.xlsx" download>Life Expectancy Data.xlsx <span>Project dataset</span></a></li>
-              <li><a href="Scratch%20Paper.R" download>Scratch Paper.R <span>Exploratory analysis and transformations</span></a></li>
-              <li><a href="LE%20project2.R" download>LE project2.R <span>Regression model development</span></a></li>
-            </ul>
-          </details>
-          <a class="btn btn-secondary" href="LE_Project.pdf" target="_blank" rel="noopener">Project Report</a>
+
+      <article class="project-card" tabindex="0" role="button" aria-label="Open Project 3 details" data-project-kicker="Project 3 · Fall 2025">
+        <div class="project-topline">
+          <h3 class="project-card-title">Project 3</h3>
+          <span class="project-kicker">Fall 2025</span>
         </div>
+        <div class="project-thumb">
+          <img src="project-thumbs/project3-life-expectancy.png" alt="Life expectancy socioeconomic predictors pairs correlation plot" loading="lazy">
+        </div>
+        <h4 class="project-card-subtitle">Socioeconomic &amp; Public Health Predictors of Global Life Expectancy</h4>
+        <p class="project-intro">Examines how schooling, GDP, mortality, and immunization metrics relate to life expectancy across 183 countries in 2015 using multiple linear regression, multicollinearity diagnostics, and backward stepwise selection (Adj. R² = 0.8715).</p>
+        <button type="button" class="btn btn-primary project-readmore">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        <template class="project-full-tpl">
+          <figure class="project-modal-figure"><img src="project-thumbs/project3-life-expectancy.png" alt="Life expectancy socioeconomic predictors pairs correlation plot"></figure>
+          <h3>Quantifying the Influence of Socioeconomic and Public Health Predictors on Life Expectancy</h3>
+          <p class="project-description">This study examines how socioeconomic conditions and public health burdens relate to life expectancy across 183 countries in 2015. Multiple linear regression was used to estimate the independent associations of candidate predictors, assess multicollinearity, and select a more parsimonious model through backward stepwise regression.</p>
+          <div class="project-method" aria-label="Project methods and themes"><span class="chip">Multiple linear regression</span><span class="chip">Exploratory data analysis</span><span class="chip">Multicollinearity diagnostics</span><span class="chip">Backward stepwise selection</span><span class="chip">R</span></div>
+          <div class="project-results" aria-label="Key project results"><div class="project-result"><strong>183</strong><span>countries observed in 2015</span></div><div class="project-result"><strong>0.8715</strong><span>adjusted R² for the final model</span></div><div class="project-result"><strong>7</strong><span>predictors retained in the final model</span></div></div>
+          <ul class="project-findings"><li>Average years of schooling had the strongest positive association in the final model: about 0.70 additional years of life expectancy per additional year of schooling, holding the other model variables constant.</li><li>Adult mortality, HIV death rate, early-childhood thinness, polio immunization deficit, and developing-country status were negatively associated with life expectancy; log GDP per capita was positively associated.</li><li>The final model retained schooling, log GDP per capita, adult mortality, log HIV death rate, log early-childhood thinness, log polio immunization deficit, and country status.</li></ul>
+          <p class="project-note">The findings describe adjusted associations in cross-sectional country-level data; they should not be interpreted as causal effects.</p>
+          <div class="project-links">
+            <details class="project-files">
+              <summary class="btn btn-primary">Data &amp; Scripts</summary>
+              <ul class="project-file-list">
+                <li><a href="Life%20Expectancy%20Data.xlsx" download>Life Expectancy Data.xlsx <span>Project dataset</span></a></li>
+                <li><a href="Scratch%20Paper.R" download>Scratch Paper.R <span>Exploratory analysis and transformations</span></a></li>
+                <li><a href="LE%20project2.R" download>LE project2.R <span>Regression model development</span></a></li>
+              </ul>
+            </details>
+            <a class="btn btn-secondary" href="LE_Project.pdf" target="_blank" rel="noopener">Project Report</a>
+          </div>
+        </template>
       </article>
     </div>
   </div>
 </section>
+
+<dialog id="project-modal" class="project-modal" aria-modal="true" aria-labelledby="project-modal-kicker">
+  <div class="project-modal-bar">
+    <span id="project-modal-kicker" class="project-kicker"></span>
+    <button type="button" class="project-modal-close" aria-label="Close project details">&times;</button>
+  </div>
+  <div class="project-modal-body" id="project-modal-body"></div>
+</dialog>
 
   <!-- ============================================================
        HONORS
@@ -1768,6 +2043,47 @@ a:hover{color:var(--accent);}
     revealTargets.forEach(function(el){ io.observe(el); });
   } else {
     revealTargets.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  // ---- research projects: clickable 3-column cards opening full-size modal ----
+  var modal = document.getElementById('project-modal');
+  var modalKicker = document.getElementById('project-modal-kicker');
+  var modalBody = document.getElementById('project-modal-body');
+  var modalClose = modal && modal.querySelector('.project-modal-close');
+
+  function openProjectModal(card){
+    if (!modal || !modalBody) return;
+    var tpl = card.querySelector('template.project-full-tpl');
+    if (!tpl) return;
+    if (modalKicker) modalKicker.textContent = card.getAttribute('data-project-kicker') || '';
+    modalBody.innerHTML = '';
+    modalBody.appendChild(tpl.content.cloneNode(true));
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
+    modalBody.scrollTop = 0;
+  }
+
+  function closeProjectModal(){
+    if (!modal) return;
+    if (typeof modal.close === 'function') modal.close();
+    else modal.removeAttribute('open');
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('#research-projects .project-card')).forEach(function(card){
+    card.addEventListener('click', function(){ openProjectModal(card); });
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openProjectModal(card);
+      }
+    });
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeProjectModal);
+  if (modal){
+    modal.addEventListener('click', function(e){
+      if (e.target === modal) closeProjectModal();
+    });
   }
 
   // ---- hero photo carousel: crossfade every 3s, paused for reduced motion ----
