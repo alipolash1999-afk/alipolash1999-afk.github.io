@@ -201,106 +201,6 @@
   .personal-grid .p-card .icon{animation:none !important;}
 }
 
-/* ---- Unified color ribbons, vivid hover & click feedback across sections ---- */
-@keyframes cardClickPulse{
-  0%{transform:translateY(-6px) scale(.975);box-shadow:0 0 0 0 color-mix(in srgb, var(--card-accent, var(--accent)) 45%, transparent), var(--glass-shadow-hover);}
-  55%{transform:translateY(-8px) scale(1.022);box-shadow:0 0 0 8px color-mix(in srgb, var(--card-accent, var(--accent)) 0%, transparent), var(--glass-shadow-hover);}
-  100%{transform:translateY(-7px) scale(1.015);}
-}
-
-/* Per-card color ribbons */
-#journey .tl-item:nth-child(6n+1) .tl-card{--card-accent:#0ea5e9;}
-#journey .tl-item:nth-child(6n+2) .tl-card{--card-accent:#10b981;}
-#journey .tl-item:nth-child(6n+3) .tl-card{--card-accent:#6366f1;}
-#journey .tl-item:nth-child(6n+4) .tl-card{--card-accent:#f59e0b;}
-#journey .tl-item:nth-child(6n+5) .tl-card{--card-accent:#ec4899;}
-#journey .tl-item:nth-child(6n+6) .tl-card{--card-accent:#0067b8;}
-
-#research-projects .project-card:nth-child(1){--card-accent:#0067b8;}
-#research-projects .project-card:nth-child(2){--card-accent:#059669;}
-#research-projects .project-card:nth-child(3){--card-accent:#7c3aed;}
-
-#honors .honor-card:nth-child(1){--card-accent:#d97706;}
-#honors .honor-card:nth-child(2){--card-accent:#0067b8;}
-
-#skills .skill-group:nth-child(1){--card-accent:#4f46e5;}
-#skills .skill-group:nth-child(2){--card-accent:#0d9488;}
-
-#research .pub-cat-card{--card-accent:var(--cat-color, var(--accent));}
-
-.tl-card,
-.project-card,
-.honor-card,
-.skill-group,
-.pub-cat-card,
-.personal-grid .p-card{
-  position:relative;
-  overflow:hidden;
-  border-top:4px solid var(--card-accent, var(--accent)) !important;
-  transition:transform 280ms cubic-bezier(.34,1.56,.64,1),
-             box-shadow 280ms ease,
-             background 240ms ease,
-             border-color 240ms ease !important;
-}
-
-.tl-card::before,
-.project-card::before,
-.honor-card::before,
-.skill-group::before,
-.pub-cat-card::before{
-  content:'';
-  position:absolute;
-  top:-38%;
-  right:-26%;
-  width:220px;
-  height:220px;
-  border-radius:50%;
-  background:radial-gradient(circle, color-mix(in srgb, var(--card-accent, var(--accent)) 20%, transparent) 0%, transparent 70%);
-  opacity:.5;
-  pointer-events:none;
-  transition:transform 420ms cubic-bezier(.22,1,.36,1), opacity 300ms ease;
-}
-
-.tl-card:hover,
-.project-card:hover,
-.honor-card:hover,
-.skill-group:hover,
-.pub-cat-card:hover,
-.personal-grid .p-card:hover{
-  transform:translateY(-8px) scale(1.016) !important;
-  border-top-color:var(--card-accent, var(--accent)) !important;
-  box-shadow:0 20px 44px color-mix(in srgb, var(--card-accent, var(--accent)) 22%, rgba(15,23,42,.12)),
-             0 4px 12px rgba(15,23,42,.08),
-             inset 0 1px 0 rgba(255,255,255,.98) !important;
-}
-
-.tl-card:hover::before,
-.project-card:hover::before,
-.honor-card:hover::before,
-.skill-group:hover::before,
-.pub-cat-card:hover::before{
-  transform:scale(1.38);
-  opacity:.92;
-}
-
-.tl-card:active,
-.project-card:active,
-.honor-card:active,
-.skill-group:active,
-.pub-cat-card:active,
-.personal-grid .p-card:active{
-  transform:translateY(-2px) scale(.982) !important;
-  box-shadow:0 0 0 4px color-mix(in srgb, var(--card-accent, var(--accent)) 28%, transparent),
-             0 10px 24px rgba(15,23,42,.12) !important;
-}
-
-.is-clicked{
-  animation:cardClickPulse 420ms cubic-bezier(.22,1,.36,1) !important;
-}
-
-@media (prefers-reduced-motion:reduce){
-  .is-clicked{animation:none !important;}
-}
 </style></head><body>
 <title>Md Polash Ali · Biostatistician &amp; Researcher</title>
 <meta property="og:title" content="Md Polash Ali · Biostatistician &amp; Researcher"><meta property="og:type" content="website"><meta name="description" content="Md Polash Ali: Ph.D. student in Statistics at USF, biostatistician and researcher in public health, spatial epidemiology, and machine learning.">
@@ -1822,6 +1722,107 @@ footer{
   backdrop-filter:blur(12px) !important;
   -webkit-backdrop-filter:blur(12px) !important;
   border:1px solid rgba(255, 255, 255, .85);
+}
+
+/* ---- Unified color ribbons, vivid hover & click feedback across sections ---- */
+@keyframes cardClickPulse{
+  0%{transform:translateY(-6px) scale(.975);box-shadow:0 0 0 0 color-mix(in srgb, var(--card-accent, var(--accent)) 45%, transparent), var(--glass-shadow-hover);}
+  55%{transform:translateY(-8px) scale(1.022);box-shadow:0 0 0 8px color-mix(in srgb, var(--card-accent, var(--accent)) 0%, transparent), var(--glass-shadow-hover);}
+  100%{transform:translateY(-7px) scale(1.015);}
+}
+
+/* Per-card color ribbons */
+#journey .tl-item:nth-child(6n+1) .tl-card{--card-accent:#0ea5e9;}
+#journey .tl-item:nth-child(6n+2) .tl-card{--card-accent:#10b981;}
+#journey .tl-item:nth-child(6n+3) .tl-card{--card-accent:#6366f1;}
+#journey .tl-item:nth-child(6n+4) .tl-card{--card-accent:#f59e0b;}
+#journey .tl-item:nth-child(6n+5) .tl-card{--card-accent:#ec4899;}
+#journey .tl-item:nth-child(6n+6) .tl-card{--card-accent:#0067b8;}
+
+#research-projects .project-card:nth-child(1){--card-accent:#0067b8;}
+#research-projects .project-card:nth-child(2){--card-accent:#059669;}
+#research-projects .project-card:nth-child(3){--card-accent:#7c3aed;}
+
+#honors .honor-card:nth-child(1){--card-accent:#d97706;}
+#honors .honor-card:nth-child(2){--card-accent:#0067b8;}
+
+#skills .skill-group:nth-child(1){--card-accent:#4f46e5;}
+#skills .skill-group:nth-child(2){--card-accent:#0d9488;}
+
+#research .pub-cat-card{--card-accent:var(--cat-color, var(--accent));}
+
+.tl-card,
+.project-card,
+.honor-card,
+.skill-group,
+.pub-cat-card,
+.personal-grid .p-card{
+  position:relative;
+  overflow:hidden;
+  border-top:4px solid var(--card-accent, var(--accent)) !important;
+  transition:transform 280ms cubic-bezier(.34,1.56,.64,1),
+             box-shadow 280ms ease,
+             background 240ms ease,
+             border-color 240ms ease !important;
+}
+
+.tl-card::before,
+.project-card::before,
+.honor-card::before,
+.skill-group::before,
+.pub-cat-card::before{
+  content:'';
+  position:absolute;
+  top:-38%;
+  right:-26%;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle, color-mix(in srgb, var(--card-accent, var(--accent)) 20%, transparent) 0%, transparent 70%);
+  opacity:.5;
+  pointer-events:none;
+  transition:transform 420ms cubic-bezier(.22,1,.36,1), opacity 300ms ease;
+}
+
+.tl-card:hover,
+.project-card:hover,
+.honor-card:hover,
+.skill-group:hover,
+.pub-cat-card:hover,
+.personal-grid .p-card:hover{
+  transform:translateY(-8px) scale(1.016) !important;
+  border-top-color:var(--card-accent, var(--accent)) !important;
+  box-shadow:0 20px 44px color-mix(in srgb, var(--card-accent, var(--accent)) 22%, rgba(15,23,42,.12)),
+             0 4px 12px rgba(15,23,42,.08),
+             inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+
+.tl-card:hover::before,
+.project-card:hover::before,
+.honor-card:hover::before,
+.skill-group:hover::before,
+.pub-cat-card:hover::before{
+  transform:scale(1.38);
+  opacity:.92;
+}
+
+.tl-card:active,
+.project-card:active,
+.honor-card:active,
+.skill-group:active,
+.pub-cat-card:active,
+.personal-grid .p-card:active{
+  transform:translateY(-2px) scale(.982) !important;
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--card-accent, var(--accent)) 28%, transparent),
+             0 10px 24px rgba(15,23,42,.12) !important;
+}
+
+.is-clicked{
+  animation:cardClickPulse 420ms cubic-bezier(.22,1,.36,1) !important;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .is-clicked{animation:none !important;}
 }
 </style>
 
